@@ -20,7 +20,7 @@ import { Resource, ResourceType } from '../entities/resource.entity';
 import { PlaygroundTemplate } from '../entities/playground-template.entity';
 import { ExamTemplate } from '../entities/exam-template.entity';
 import { ExamVersion, ExamQuestion, StatementType } from '../entities/exam-version.entity';
-import { JS_DOM_CRUD_TEMAS, buildJsDomCrudQuestions } from '../modules/playground/js-dom-crud-exam';
+import { JS_DOM_CRUD_TEMAS, JS_DOM_CRUD_V2_TEMAS, buildJsDomCrudQuestions } from '../modules/playground/js-dom-crud-exam';
 import { LmsCourse, LmsCourseStatus } from '../entities/lms-course.entity';
 import { LmsCourseUnit } from '../entities/lms-course-unit.entity';
 import { LmsActivity } from '../entities/lms-activity.entity';
@@ -258,6 +258,7 @@ export class AppSeeder {
     await this.seedExamTemplatePythonIntermedio(adminUser);
     await this.seedExamTemplateKotlinBasico(adminUser);
     await this.seedExamTemplateJsDomCrud(adminUser);
+    await this.seedExamTemplateJsDomCrudV2(adminUser);
     await this.seedLmsTestCourse(teacherUser, [alumno1User, alumno2User]);
 
     return { ok: true };
@@ -3623,6 +3624,29 @@ const { data: user } = useQuery({
       admin,
       'JavaScript — DOM, Ciclos y CRUD',
       'Examen de JavaScript con 3 ejercicios (manipulación del DOM con condicionales y ciclos, tabla dinámica sobre un arreglo de objetos, y CRUD completo en memoria) y 5 variantes temáticas. El CRUD trae resuelta la función que renderiza la lista; el alumno escribe crear, editar y eliminar.',
+      'js-dom-crud',
+      versions,
+    );
+  }
+
+  /**
+   * Segunda tanda de 5 variantes temáticas para el mismo examen de JavaScript (DOM, ciclos y
+   * CRUD): mismo andamiaje y mismas tres consignas (`js-dom-crud-exam.ts`), solo cambia el
+   * vocabulario — para asignarla a un curso que ya rindió la primera tanda sin repetir tema.
+   * A diferencia de la primera, el enunciado va como texto (sin PDF subido manualmente): se
+   * genera entero desde `buildJsDomCrudQuestions`.
+   */
+  private async seedExamTemplateJsDomCrudV2(admin: User) {
+    const versions = JS_DOM_CRUD_V2_TEMAS.map((tema, index) => ({
+      theme_name: tema,
+      order_index: index,
+      questions: buildJsDomCrudQuestions(tema),
+    }));
+
+    await this.seedFixedExamTemplate(
+      admin,
+      'JavaScript — DOM, Ciclos y CRUD (Variante 2)',
+      'Segunda tanda de 5 variantes temáticas del examen de JavaScript con 3 ejercicios (manipulación del DOM con condicionales y ciclos, tabla dinámica sobre un arreglo de objetos, y CRUD completo en memoria). El CRUD trae resuelta la función que renderiza la lista; el alumno escribe crear, editar y eliminar.',
       'js-dom-crud',
       versions,
     );
