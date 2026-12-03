@@ -20,7 +20,7 @@ import { Resource, ResourceType } from '../entities/resource.entity';
 import { PlaygroundTemplate } from '../entities/playground-template.entity';
 import { ExamTemplate } from '../entities/exam-template.entity';
 import { ExamVersion, ExamQuestion, StatementType } from '../entities/exam-version.entity';
-import { JS_DOM_CRUD_TEMAS, JS_DOM_CRUD_V2_TEMAS, JS_DOM_CRUD_V3_TEMAS, buildJsDomCrudQuestions } from '../modules/playground/js-dom-crud-exam';
+import { JS_DOM_CRUD_TEMAS, JS_DOM_CRUD_V2_TEMAS, JS_DOM_CRUD_V3_TEMAS, JS_DOM_CRUD_V4_TEMAS, buildJsDomCrudQuestions } from '../modules/playground/js-dom-crud-exam';
 import { LmsCourse, LmsCourseStatus } from '../entities/lms-course.entity';
 import { LmsCourseUnit } from '../entities/lms-course-unit.entity';
 import { LmsActivity } from '../entities/lms-activity.entity';
@@ -260,6 +260,7 @@ export class AppSeeder {
     await this.seedExamTemplateJsDomCrud(adminUser);
     await this.seedExamTemplateJsDomCrudV2(adminUser);
     await this.seedExamTemplateJsDomCrudV3(adminUser);
+    await this.seedExamTemplateJsDomCrudV4(adminUser);
     await this.seedLmsTestCourse(teacherUser, [alumno1User, alumno2User]);
 
     return { ok: true };
@@ -3680,6 +3681,37 @@ const { data: user } = useQuery({
       admin,
       'JavaScript — DOM, Ciclos y CRUD (Variante 3)',
       'Tercera tanda de 5 variantes temáticas del examen de JavaScript con 3 ejercicios (CRUD completo en memoria, manipulación del DOM con condicionales y ciclos, y tabla dinámica sobre un arreglo de objetos). Cada variante trae su enunciado en PDF dentro del proyecto.',
+      'js-dom-crud',
+      versions,
+    );
+  }
+
+  /** Cuarta tanda de variantes del examen de JavaScript, con cinco temas que no se repiten con
+   *  las anteriores. Mismo andamiaje y mismas tres consignas; el enunciado va como PDF dentro
+   *  del proyecto. Plantilla aparte y no temas añadidos a una existente: `seedFixedExamTemplate`
+   *  se salta por diseño cualquier plantilla ya sembrada. */
+  private async seedExamTemplateJsDomCrudV4(admin: User) {
+    const pdfs: Record<string, [string, string]> = {
+      'Estación Meteorológica': ['/uploads/playground-statements/b61c02f6-6d84-4a9b-8fa0-6b55a2ad76c9.pdf', 'examen-js-estacion-meteorologica.pdf'],
+      'Planta Embotelladora': ['/uploads/playground-statements/9ac1fd0b-0904-4ffe-be86-77682baae4ad.pdf', 'examen-js-planta-embotelladora.pdf'],
+      'Archivo Histórico': ['/uploads/playground-statements/743d5cb9-f55f-4199-8532-a8a416eb9335.pdf', 'examen-js-archivo-historico.pdf'],
+      'Observatorio Astronómico': ['/uploads/playground-statements/09865916-198a-45d8-8cc2-71bf4c103260.pdf', 'examen-js-observatorio-astronomico.pdf'],
+      'Apiario': ['/uploads/playground-statements/5b0f6a9d-bd10-4770-b482-88b4493d228d.pdf', 'examen-js-apiario.pdf'],
+    };
+
+    const versions = JS_DOM_CRUD_V4_TEMAS.map((tema, index) => ({
+      theme_name: tema,
+      order_index: index,
+      questions: buildJsDomCrudQuestions(tema),
+      statement_type: 'pdf' as const,
+      statement_pdf_url: pdfs[tema][0],
+      statement_pdf_original_name: pdfs[tema][1],
+    }));
+
+    await this.seedFixedExamTemplate(
+      admin,
+      'JavaScript — DOM, Ciclos y CRUD (Variante 4)',
+      'Cuarta tanda de 5 variantes temáticas del examen de JavaScript con 3 ejercicios (CRUD completo en memoria, manipulación del DOM con condicionales y ciclos, y tabla dinámica sobre un arreglo de objetos). Cada variante trae su enunciado en PDF dentro del proyecto.',
       'js-dom-crud',
       versions,
     );
