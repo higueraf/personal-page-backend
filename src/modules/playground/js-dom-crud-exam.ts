@@ -249,6 +249,106 @@ const TEMAS: Record<string, TemaExamen> = {
     e3Datos: [[1, 'Espresso', 'Café', 90], [2, 'Capuchino', 'Café', 55], [3, 'Croissant', 'Repostería', 75]],
     e3PlaceholderNombre: 'Latte', e3PlaceholderTexto: 'Café',
   },
+  'puerto-maritimo': {
+    e1Titulo: 'Descarga de contenedores',
+    e1Historia: 'La grúa del puerto descarga contenedores. Cada descarga consume 15 minutos del turno de la grúa.',
+    e1RecursoLabel: 'Minutos de turno disponibles', e1CantidadLabel: 'Cantidad de contenedores',
+    e1Item: 'Contenedor', e1Ok: 'descargado', e1Fallo: 'turno insuficiente',
+    e1ResumenOk: 'Descargados', e1ResumenFallo: 'Pendientes', e1ResumenResto: 'Minutos restantes',
+    e2Titulo: 'Evaluación de grúas',
+    e2Historia: 'El puerto evalúa sus grúas según el estado del motor, los cables y el sistema hidráulico (sobre 100).',
+    e2Entidad: 'Grúa', e2EntidadPlural: 'grúas',
+    e2Campos: ['motor', 'cables', 'hidraulico'], e2Labels: ['Motor', 'Cables', 'Hidráulico'],
+    e2Datos: [['Grúa Norte', 100, 75, 95], ['Grúa Sur', 70, 50, 75], ['Grúa Pórtico', 85, 80, 90],
+              ['Grúa Móvil', 95, 70, 80], ['Grúa Antigua', 40, 35, 45]],
+    e2Clases: ['Operativa', 'Requiere mantenimiento', 'Fuera de servicio'],
+    e3Titulo: 'CRUD de contenedores',
+    e3Entidad: 'contenedor', e3EntidadPlural: 'contenedores',
+    e3CampoTexto: 'destino', e3CampoTextoLabel: 'Destino',
+    e3CampoNum: 'carga', e3CampoNumLabel: 'Carga (0-100)',
+    e3Datos: [[1, 'MSKU-001', 'Guayaquil', 90], [2, 'TCLU-220', 'Manta', 55], [3, 'HLXU-310', 'Posorja', 75]],
+    e3PlaceholderNombre: 'CMAU-404', e3PlaceholderTexto: 'Esmeraldas',
+  },
+  'granja-solar': {
+    e1Titulo: 'Carga de baterías',
+    e1Historia: 'La granja solar almacena su excedente en baterías. Cada batería cargada consume 15 kWh.',
+    e1RecursoLabel: 'Excedente disponible (kWh)', e1CantidadLabel: 'Cantidad de baterías',
+    e1Item: 'Batería', e1Ok: 'cargada', e1Fallo: 'energía insuficiente',
+    e1ResumenOk: 'Cargadas', e1ResumenFallo: 'Sin cargar', e1ResumenResto: 'Excedente restante',
+    e2Titulo: 'Evaluación de paneles',
+    e2Historia: 'La granja evalúa sus paneles según su rendimiento, su limpieza y el estado del cableado (sobre 100).',
+    e2Entidad: 'Panel', e2EntidadPlural: 'paneles',
+    e2Campos: ['rendimiento', 'limpieza', 'cableado'], e2Labels: ['Rendimiento', 'Limpieza', 'Cableado'],
+    e2Datos: [['Panel A1', 100, 75, 95], ['Panel A2', 70, 50, 75], ['Panel B1', 85, 80, 90],
+              ['Panel B2', 95, 70, 80], ['Panel C1', 40, 35, 45]],
+    e2Clases: ['En producción', 'Requiere limpieza', 'Fuera de línea'],
+    e3Titulo: 'CRUD de paneles',
+    e3Entidad: 'panel', e3EntidadPlural: 'paneles',
+    e3CampoTexto: 'sector', e3CampoTextoLabel: 'Sector',
+    e3CampoNum: 'rendimiento', e3CampoNumLabel: 'Rendimiento (0-100)',
+    e3Datos: [[1, 'Panel A1', 'Norte', 90], [2, 'Panel B1', 'Centro', 55], [3, 'Panel C1', 'Sur', 75]],
+    e3PlaceholderNombre: 'Panel A2', e3PlaceholderTexto: 'Este',
+  },
+  'editorial': {
+    e1Titulo: 'Revisión de manuscritos',
+    e1Historia: 'La editorial revisa los manuscritos recibidos. Cada revisión consume 15 horas del equipo editorial.',
+    e1RecursoLabel: 'Horas disponibles del equipo', e1CantidadLabel: 'Cantidad de manuscritos',
+    e1Item: 'Manuscrito', e1Ok: 'revisado', e1Fallo: 'horas insuficientes',
+    e1ResumenOk: 'Revisados', e1ResumenFallo: 'Pendientes', e1ResumenResto: 'Horas restantes',
+    e2Titulo: 'Evaluación de manuscritos',
+    e2Historia: 'La editorial evalúa cada manuscrito según su redacción, su originalidad y su potencial de mercado (sobre 100).',
+    e2Entidad: 'Manuscrito', e2EntidadPlural: 'manuscritos',
+    e2Campos: ['redaccion', 'originalidad', 'mercado'], e2Labels: ['Redacción', 'Originalidad', 'Mercado'],
+    e2Datos: [['Cuentos del sur', 100, 75, 95], ['Memorias rotas', 70, 50, 75], ['Atlas menor', 85, 80, 90],
+              ['La ruta azul', 95, 70, 80], ['Borrador final', 40, 35, 45]],
+    e2Clases: ['Aprobado para publicar', 'Requiere correcciones', 'Rechazado'],
+    e3Titulo: 'CRUD de manuscritos',
+    e3Entidad: 'manuscrito', e3EntidadPlural: 'manuscritos',
+    e3CampoTexto: 'genero', e3CampoTextoLabel: 'Género',
+    e3CampoNum: 'avance', e3CampoNumLabel: 'Avance (0-100)',
+    e3Datos: [[1, 'Cuentos del sur', 'Narrativa', 90], [2, 'Atlas menor', 'Ensayo', 55], [3, 'La ruta azul', 'Novela', 75]],
+    e3PlaceholderNombre: 'Memorias rotas', e3PlaceholderTexto: 'Poesía',
+  },
+  'orquesta-sinfonica': {
+    e1Titulo: 'Programación de ensayos',
+    e1Historia: 'La orquesta programa los ensayos de la temporada. Cada ensayo consume 15 horas de sala.',
+    e1RecursoLabel: 'Horas de sala disponibles', e1CantidadLabel: 'Cantidad de ensayos',
+    e1Item: 'Ensayo', e1Ok: 'programado', e1Fallo: 'sala insuficiente',
+    e1ResumenOk: 'Programados', e1ResumenFallo: 'Cancelados', e1ResumenResto: 'Horas restantes',
+    e2Titulo: 'Evaluación de instrumentos',
+    e2Historia: 'La orquesta evalúa sus instrumentos según su afinación, su estado de conservación y su sonoridad (sobre 100).',
+    e2Entidad: 'Instrumento', e2EntidadPlural: 'instrumentos',
+    e2Campos: ['afinacion', 'conservacion', 'sonoridad'], e2Labels: ['Afinación', 'Conservación', 'Sonoridad'],
+    e2Datos: [['Violín 1', 100, 75, 95], ['Viola 2', 70, 50, 75], ['Chelo 1', 85, 80, 90],
+              ['Contrabajo', 95, 70, 80], ['Trompeta antigua', 40, 35, 45]],
+    e2Clases: ['Listo para concierto', 'Requiere ajuste', 'Fuera de uso'],
+    e3Titulo: 'CRUD de instrumentos',
+    e3Entidad: 'instrumento', e3EntidadPlural: 'instrumentos',
+    e3CampoTexto: 'seccion', e3CampoTextoLabel: 'Sección',
+    e3CampoNum: 'afinacion', e3CampoNumLabel: 'Afinación (0-100)',
+    e3Datos: [[1, 'Violín 1', 'Cuerdas', 90], [2, 'Trompeta 2', 'Metales', 55], [3, 'Chelo 1', 'Cuerdas', 75]],
+    e3PlaceholderNombre: 'Viola 3', e3PlaceholderTexto: 'Maderas',
+  },
+  'centro-de-reciclaje': {
+    e1Titulo: 'Procesamiento de lotes',
+    e1Historia: 'El centro procesa los lotes de material recibidos. Cada lote procesado consume 15 litros de agua de lavado.',
+    e1RecursoLabel: 'Agua disponible (litros)', e1CantidadLabel: 'Cantidad de lotes',
+    e1Item: 'Lote', e1Ok: 'procesado', e1Fallo: 'agua insuficiente',
+    e1ResumenOk: 'Procesados', e1ResumenFallo: 'Pendientes', e1ResumenResto: 'Agua restante',
+    e2Titulo: 'Evaluación de máquinas',
+    e2Historia: 'El centro evalúa sus máquinas según el estado del motor, los filtros y la banda transportadora (sobre 100).',
+    e2Entidad: 'Máquina', e2EntidadPlural: 'máquinas',
+    e2Campos: ['motor', 'filtros', 'banda'], e2Labels: ['Motor', 'Filtros', 'Banda'],
+    e2Datos: [['Trituradora', 100, 75, 95], ['Compactadora', 70, 50, 75], ['Separadora', 85, 80, 90],
+              ['Lavadora', 95, 70, 80], ['Banda antigua', 40, 35, 45]],
+    e2Clases: ['En servicio', 'Requiere revisión', 'Detenida'],
+    e3Titulo: 'CRUD de lotes',
+    e3Entidad: 'lote', e3EntidadPlural: 'lotes',
+    e3CampoTexto: 'material', e3CampoTextoLabel: 'Material',
+    e3CampoNum: 'pureza', e3CampoNumLabel: 'Pureza (0-100)',
+    e3Datos: [[1, 'L-001', 'Plástico', 90], [2, 'L-002', 'Vidrio', 55], [3, 'L-003', 'Cartón', 75]],
+    e3PlaceholderNombre: 'L-004', e3PlaceholderTexto: 'Metal',
+  },
 };
 
 function slug(texto: string): string {
@@ -604,6 +704,16 @@ export const JS_DOM_CRUD_TEMAS = [
  *  repetir temas con alumnos que ya rindieron la primera. */
 export const JS_DOM_CRUD_V2_TEMAS = [
   'Biblioteca', 'Gimnasio', 'Clínica Veterinaria', 'Taller Mecánico', 'Cafetería',
+];
+
+/** Tercer set de 5 temas, mismo andamiaje y mismas tres consignas. Los temas no se repiten con
+ *  los de las tandas anteriores para que un alumno que ya rindió no reciba un enunciado conocido. */
+/** La tabla de temas, expuesta para las herramientas que generan los enunciados en PDF a
+ *  partir de los mismos datos con que se arma el andamiaje, sin mantener una copia aparte. */
+export const JS_DOM_CRUD_TEMAS_DATA = TEMAS;
+
+export const JS_DOM_CRUD_V3_TEMAS = [
+  'Puerto Marítimo', 'Granja Solar', 'Editorial', 'Orquesta Sinfónica', 'Centro de Reciclaje',
 ];
 
 /**
